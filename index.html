@@ -1,129 +1,110 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Central Brasa Arena</title>
-
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;
- background:#10091f;
- color:white;
- font-family:Arial,sans-serif;
- padding:18px;
+ margin:0;padding:16px;background:#10091f;color:white;
+ font-family:Arial,sans-serif
 }
-main{max-width:650px;margin:auto}
-header{text-align:center;padding:25px 0}
-header h1{color:#ff852d;font-size:25px}
-header p{color:#bba9d2}
+main{max-width:700px;margin:auto}
+header{text-align:center;padding:22px 0}
+header h1{color:#ff852d;font-size:28px}
+header p{color:#c4afd9}
 .card{
- background:#24163b;
- border:1px solid #563b7e;
- border-radius:16px;
- padding:18px;
- margin:15px 0;
+ background:#24163b;border:1px solid #563b7e;
+ border-radius:15px;padding:17px;margin:14px 0
 }
-h2{font-size:17px}
+h2{font-size:17px;color:#ffb47c}
+p{line-height:1.5}
 textarea{
- width:100%;
- height:130px;
- background:#130c22;
- color:white;
- border:1px solid #76539d;
- border-radius:10px;
- padding:12px;
- font-size:15px;
+ width:100%;min-height:110px;background:#130c22;
+ color:white;border:1px solid #76539d;
+ border-radius:10px;padding:12px;font-size:14px;
+ resize:vertical
 }
 button{
- background:#ff852d;
- color:#24102a;
- border:0;
- padding:14px;
- border-radius:10px;
- font-weight:bold;
- width:100%;
- margin-top:10px;
+ width:100%;padding:14px;margin-top:9px;
+ border:0;border-radius:10px;background:#ff852d;
+ color:#24102a;font-weight:bold;font-size:14px
 }
-.secondary{
- background:#493267;
- color:white;
-}
-.agent{
- padding:14px;
- background:#160e29;
- border-radius:10px;
- margin:10px 0;
-}
-.agent small{color:#ffb47c}
+.secondary{background:#493267;color:white}
+.green{background:#176b50;color:white}
 .result{
- background:#130c22;
- padding:13px;
- border-radius:10px;
- white-space:pre-wrap;
- overflow-wrap:anywhere;
- font-size:13px;
+ background:#130c22;padding:13px;border-radius:10px;
+ white-space:pre-wrap;overflow-wrap:anywhere;
+ font-size:13px;min-height:55px
 }
-.status{color:#ffb47c;font-size:12px}
+.status{font-size:12px;color:#ffb47c}
+.agent{background:#160e29;padding:13px;border-radius:10px;margin-top:10px}
 </style>
 </head>
-
 <body>
 <main>
-
 <header>
 <h1>🔥 BRASA ARENA</h1>
 <p>CENTRAL DE DESENVOLVIMENTO</p>
+<span class="status">SISTEMA DE ORGANIZAÇÃO • SEM API PAGA</span>
 </header>
 
 <section class="card">
-<h2>📝 Nova atualização</h2>
-<p>O que você deseja mudar no jogo?</p>
-
-<textarea id="pedido" placeholder="Escreva sua atualização aqui..."></textarea>
-
-<button onclick="organizar()">ENVIAR PEDIDO</button>
+<h2>📝 1. Novo pedido</h2>
+<p>Descreva o que deseja adicionar ou melhorar no Brasa Arena.</p>
+<textarea id="pedido" placeholder="Ex: Quero melhorar o lobby, adicionar armas, skins..."></textarea>
+<button onclick="organizar()">ORGANIZAR PEDIDO</button>
 <button class="secondary" onclick="limpar()">LIMPAR</button>
 </section>
 
 <section class="card">
-<h2>🤖 Inteligências artificiais</h2>
-
+<h2>🤖 2. Equipe de desenvolvimento</h2>
 <div class="agent">
-<strong>ChatGPT</strong><br>
-<small>Planejamento e análise</small><br>
-<span class="status">Aguardando conexão</span>
+<strong>ChatGPT</strong>
+<p>Planejamento, análise de ideias e revisão das mudanças.</p>
+<span class="status">Trabalho manual • ChatGPT</span>
 </div>
-
 <div class="agent">
-<strong>Claude</strong><br>
-<small>Programação e desenvolvimento</small><br>
-<span class="status">Aguardando conexão</span>
+<strong>Claude</strong>
+<p>Programação, implementação e correção do código.</p>
+<span class="status">Trabalho manual • Claude</span>
 </div>
+<p class="status">As IAs não estão conectadas automaticamente.</p>
 </section>
 
 <section class="card">
-<h2>⚙️ Central de tarefas</h2>
-<div class="result" id="resultado">
-Nenhuma atualização solicitada.
-</div>
-<button onclick="copiar()">COPIAR PEDIDO</button>
+<h2>🧠 3. Análise do ChatGPT</h2>
+<p>Coloque aqui o planejamento preparado pelo ChatGPT.</p>
+<textarea id="analise" placeholder="Cole aqui a análise e o planejamento..."></textarea>
 </section>
 
 <section class="card">
-<h2>🛡️ Controle de atualizações</h2>
-<p>📁 Projeto: Brasa Arena</p>
-<p>🔒 Arquivos originais protegidos</p>
-<p>⏳ Aprovação: aguardando</p>
-<p class="status">Integrações ainda não configuradas.</p>
+<h2>⚙️ 4. Instruções para Claude</h2>
+<div class="result" id="resultado">Seu pedido organizado aparecerá aqui.</div>
+<button onclick="copiar()">COPIAR INSTRUÇÕES</button>
 </section>
 
+<section class="card">
+<h2>🛡️ 5. Aprovação de atualização</h2>
+<p>Projeto: Brasa Arena</p>
+<p>Arquivos originais: protegidos por orientação.</p>
+<p>Publicação: somente após sua aprovação.</p>
+<label><input type="checkbox" id="aprovado"> Eu revisei e aprovo esta atualização.</label>
+<button class="green" onclick="aprovar()">CONFIRMAR APROVAÇÃO</button>
+<p class="status" id="estado">Aguardando aprovação.</p>
+</section>
+
+<footer style="text-align:center;color:#9b86b4;padding:20px">
+BRASA ARENA • CENTRAL DE DESENVOLVIMENTO
+</footer>
 </main>
 
 <script>
 function organizar(){
  const pedido=document.getElementById("pedido").value.trim();
+ const analise=document.getElementById("analise").value.trim();
 
  if(!pedido){
   alert("Escreva seu pedido primeiro!");
@@ -133,33 +114,58 @@ function organizar(){
  document.getElementById("resultado").textContent=
 `PROJETO: BRASA ARENA
 
-PEDIDO DO DESENVOLVEDOR:
+PEDIDO:
 ${pedido}
 
-TAREFAS:
-1. ChatGPT deve analisar e planejar.
-2. Claude deve implementar as alterações.
-3. Preservar as funções existentes.
-4. Trabalhar em uma cópia dos arquivos.
-5. Testar as mudanças.
-6. Aguardar aprovação antes de publicar.`;
+PLANEJAMENTO DO CHATGPT:
+${analise || "Aguardando análise do ChatGPT."}
+
+INSTRUÇÕES PARA CLAUDE:
+1. Analise os arquivos existentes antes de modificar.
+2. Preserve as funções que já funcionam.
+3. Não apague sistemas existentes sem autorização.
+4. Trabalhe em uma cópia dos arquivos originais.
+5. Implemente somente as mudanças solicitadas.
+6. Teste as alterações.
+7. Apresente os arquivos modificados para revisão.
+8. Não publique sem aprovação do desenvolvedor.`;
+
+ document.getElementById("estado").textContent="Pedido organizado. Aguardando revisão.";
+ document.getElementById("aprovado").checked=false;
 }
 
 function limpar(){
  document.getElementById("pedido").value="";
- document.getElementById("resultado").textContent=
- "Nenhuma atualização solicitada.";
+ document.getElementById("analise").value="";
+ document.getElementById("resultado").textContent="Seu pedido organizado aparecerá aqui.";
+ document.getElementById("estado").textContent="Aguardando aprovação.";
+ document.getElementById("aprovado").checked=false;
 }
 
 function copiar(){
  const texto=document.getElementById("resultado").textContent;
+ if(!texto || texto==="Seu pedido organizado aparecerá aqui."){
+  alert("Organize um pedido primeiro!");
+  return;
+ }
  if(navigator.clipboard){
   navigator.clipboard.writeText(texto)
-   .then(()=>alert("Pedido copiado!"))
+   .then(()=>alert("Instruções copiadas!"))
    .catch(()=>alert("Não foi possível copiar."));
+ }else{
+  alert("Seu navegador não permite copiar automaticamente.");
  }
 }
-</script>
 
+function aprovar(){
+ const marcado=document.getElementById("aprovado").checked;
+ if(!marcado){
+  alert("Marque a caixa para confirmar.");
+  return;
+ }
+ document.getElementById("estado").textContent=
+ "Aprovação registrada nesta tela. Nenhum arquivo foi publicado automaticamente.";
+}
+</script>
 </body>
 </html>
