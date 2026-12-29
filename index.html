@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Central Brasa Arena</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#10091f;
+ color:white;
+ font-family:Arial,sans-serif;
+ padding:18px;
+}
+main{max-width:650px;margin:auto}
+header{text-align:center;padding:25px 0}
+header h1{color:#ff852d;font-size:25px}
+header p{color:#bba9d2}
+.card{
+ background:#24163b;
+ border:1px solid #563b7e;
+ border-radius:16px;
+ padding:18px;
+ margin:15px 0;
+}
+h2{font-size:17px}
+textarea{
+ width:100%;
+ height:130px;
+ background:#130c22;
+ color:white;
+ border:1px solid #76539d;
+ border-radius:10px;
+ padding:12px;
+ font-size:15px;
+}
+button{
+ background:#ff852d;
+ color:#24102a;
+ border:0;
+ padding:14px;
+ border-radius:10px;
+ font-weight:bold;
+ width:100%;
+ margin-top:10px;
+}
+.secondary{
+ background:#493267;
+ color:white;
+}
+.agent{
+ padding:14px;
+ background:#160e29;
+ border-radius:10px;
+ margin:10px 0;
+}
+.agent small{color:#ffb47c}
+.result{
+ background:#130c22;
+ padding:13px;
+ border-radius:10px;
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
+ font-size:13px;
+}
+.status{color:#ffb47c;font-size:12px}
+</style>
+</head>
+
+<body>
+<main>
+
+<header>
+<h1>🔥 BRASA ARENA</h1>
+<p>CENTRAL DE DESENVOLVIMENTO</p>
+</header>
+
+<section class="card">
+<h2>📝 Nova atualização</h2>
+<p>O que você deseja mudar no jogo?</p>
+
+<textarea id="pedido" placeholder="Escreva sua atualização aqui..."></textarea>
+
+<button onclick="organizar()">ENVIAR PEDIDO</button>
+<button class="secondary" onclick="limpar()">LIMPAR</button>
+</section>
+
+<section class="card">
+<h2>🤖 Inteligências artificiais</h2>
+
+<div class="agent">
+<strong>ChatGPT</strong><br>
+<small>Planejamento e análise</small><br>
+<span class="status">Aguardando conexão</span>
+</div>
+
+<div class="agent">
+<strong>Claude</strong><br>
+<small>Programação e desenvolvimento</small><br>
+<span class="status">Aguardando conexão</span>
+</div>
+</section>
+
+<section class="card">
+<h2>⚙️ Central de tarefas</h2>
+<div class="result" id="resultado">
+Nenhuma atualização solicitada.
+</div>
+<button onclick="copiar()">COPIAR PEDIDO</button>
+</section>
+
+<section class="card">
+<h2>🛡️ Controle de atualizações</h2>
+<p>📁 Projeto: Brasa Arena</p>
+<p>🔒 Arquivos originais protegidos</p>
+<p>⏳ Aprovação: aguardando</p>
+<p class="status">Integrações ainda não configuradas.</p>
+</section>
+
+</main>
+
+<script>
+function organizar(){
+ const pedido=document.getElementById("pedido").value.trim();
+
+ if(!pedido){
+  alert("Escreva seu pedido primeiro!");
+  return;
+ }
+
+ document.getElementById("resultado").textContent=
+`PROJETO: BRASA ARENA
+
+PEDIDO DO DESENVOLVEDOR:
+${pedido}
+
+TAREFAS:
+1. ChatGPT deve analisar e planejar.
+2. Claude deve implementar as alterações.
+3. Preservar as funções existentes.
+4. Trabalhar em uma cópia dos arquivos.
+5. Testar as mudanças.
+6. Aguardar aprovação antes de publicar.`;
+}
+
+function limpar(){
+ document.getElementById("pedido").value="";
+ document.getElementById("resultado").textContent=
+ "Nenhuma atualização solicitada.";
+}
+
+function copiar(){
+ const texto=document.getElementById("resultado").textContent;
+ if(navigator.clipboard){
+  navigator.clipboard.writeText(texto)
+   .then(()=>alert("Pedido copiado!"))
+   .catch(()=>alert("Não foi possível copiar."));
+ }
+}
+</script>
+
+</body>
+</html>
