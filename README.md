@@ -1,2 +1,2 @@
-# central-brasa-arena
-Central de desenvolvimento do Brasa Arena 
+# central-arena-royale
+Central de desenvolvimento do Arena Royale 
